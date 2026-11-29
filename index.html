@@ -2,17 +2,18 @@
 <html lang="en" class="h-full">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
     <title>Ullswater Corporation - Fleet Ledger, SatNav Playback & Google Sheet Mirror</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script type="text/javascript" src="https://unpkg.com/@zxing/library@latest"></script>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script async src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <script async src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script async src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script async src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script async type="text/javascript" src="https://unpkg.com/@zxing/library@latest"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
+    <script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -148,6 +149,68 @@
             margin: 0 auto !important;
         }
     </style>
+    <style id="responsive-layer">
+    /* ===== Responsive layer: phone / tablet / laptop ===== */
+    input,textarea,select{-webkit-user-select:text!important;user-select:text!important}   /* iOS: allow typing */
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    button,[onclick]{touch-action:manipulation}
+    #app-shell>main{min-width:0}
+    .tab-content{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+    .tab-content img,.tab-content video,.tab-content canvas{max-width:100%}
+    @media (max-width:1023px){ .tab-content table{max-width:100%} }
+    @media (pointer:coarse){ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important} }
+
+    @media (max-width:767px){
+      html,body{height:100%;overflow:hidden}
+      body{padding:0!important;display:block!important}
+      #app-shell{max-width:100%!important;width:100%!important;height:100vh!important;height:100dvh!important;border:0!important;border-radius:0!important;flex-direction:column!important}
+      /* sidebar becomes a scrollable bottom tab bar */
+      #app-shell>aside{order:3;width:100%!important;border-right:0!important;border-top:1px solid #1e293b;padding-bottom:env(safe-area-inset-bottom);display:block!important}
+      #app-shell>aside>div{display:none!important}
+      #app-shell>aside>nav{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;gap:4px;padding:6px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+      #app-shell>aside>nav::-webkit-scrollbar{display:none}
+      #app-shell .nav-btn{flex:0 0 auto;flex-direction:column!important;align-items:center;justify-content:center;gap:3px;min-width:64px;padding:7px 8px!important;margin:0!important;scroll-snap-align:center}
+      #app-shell .nav-btn>*{margin:0!important}
+      #app-shell .nav-btn span.hidden{display:block!important;font-size:10px;line-height:1.1;white-space:nowrap}
+      #app-shell>main{order:1;flex:1 1 0;min-height:0}
+      /* compact header */
+      #app-shell>main>header{padding:8px 10px!important;gap:8px;flex-wrap:nowrap}
+      #app-shell>main>header>div:first-child{min-width:0;flex:1 1 auto}
+      #header-title{font-size:15px!important;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      #app-shell>main>header>div:last-child{flex:0 0 auto;gap:6px!important;overflow-x:auto;max-width:62%;scrollbar-width:none}
+      #app-shell>main>header>div:last-child::-webkit-scrollbar{display:none}
+      #app-shell>main>header button{flex:0 0 auto;padding:7px 9px!important;white-space:nowrap}
+      #gps-tracker-label{display:none}
+      /* content */
+      .tab-content{padding:12px 10px 20px!important}
+      .tab-content .grid[class*="grid-cols-4"],.tab-content .grid[class*="grid-cols-5"],.tab-content .grid[class*="grid-cols-6"],.tab-content .grid[class*="grid-cols-12"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      .tab-content .grid>[class*="col-span-"]{grid-column:1/-1!important}
+      .tab-content table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+      .tab-content [class*="min-w-["]{min-width:0!important}
+      .tab-content [class*="w-["]{max-width:100%}
+      input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important;min-height:42px}
+      button{min-height:38px}
+      #satnav-leaflet-map{min-height:300px}
+      /* dialogs: scroll and fit the screen */
+      .fixed.inset-0{overflow-y:auto!important;-webkit-overflow-scrolling:touch;align-items:flex-start!important;padding:8px!important}
+      #login-modal{align-items:center!important}
+      .fixed.inset-0>div{max-width:100%!important;max-height:none!important;margin:auto}
+      .fixed.inset-0 .grid[class*="grid-cols-3"],.fixed.inset-0 .grid[class*="grid-cols-4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      #rc-preview{zoom:var(--rc-zoom,1)}
+    }
+    @media (min-width:768px) and (max-width:1023px){
+      #app-shell{max-width:100%!important;height:100vh!important;height:100dvh!important;border-radius:0!important;border:0!important}
+      body{padding:0!important}
+      #app-shell>aside{width:72px!important}
+      #app-shell>aside>nav{padding:8px 6px!important}
+      #app-shell .nav-btn{justify-content:center;padding:10px 0!important}
+      #app-shell .nav-btn span.md\:inline{display:none!important}
+      #app-shell>aside>div:first-child>div:last-child,#app-shell>aside>div:last-child{display:none!important}
+      .tab-content .grid[class*="grid-cols-5"],.tab-content .grid[class*="grid-cols-4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    }
+    @media (min-width:1024px){ #rc-preview{zoom:1!important} }
+    @media (max-height:480px) and (orientation:landscape){ #app-shell>aside>nav{padding:2px 6px!important} #app-shell .nav-btn{padding:3px 8px!important} }
+    </style>
 </head>
 <body class="h-full flex flex-col items-center justify-center p-0 md:p-6 select-none">
 
@@ -189,7 +252,7 @@
     </div>
 
     <!-- MAIN APP CONTAINER -->
-    <div class="w-full max-w-md md:max-w-5xl lg:max-w-7xl h-full md:h-[94vh] bg-slate-950 md:rounded-3xl overflow-hidden flex flex-col md:flex-row border border-slate-800 shadow-2xl">
+    <div id="app-shell" class="w-full max-w-md md:max-w-5xl lg:max-w-7xl h-full md:h-[94vh] bg-slate-950 md:rounded-3xl overflow-hidden flex flex-col md:flex-row border border-slate-800 shadow-2xl">
 
         <!-- Sidebar Navigation -->
         <aside class="bg-slate-900 border-r border-slate-800 md:w-64 flex md:flex-col justify-between shrink-0 z-20">
@@ -309,6 +372,7 @@
                         <i class="fa-solid fa-user-shield text-blue-400"></i>
                         <span id="header-user-display" class="text-white font-medium">admin</span>
                     </div>
+                    <button onclick="logoutUser()" title="Sign out" class="md:hidden bg-rose-500/10 text-rose-400 border border-rose-500/30 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-right-from-bracket"></i><span>Out</span></button>
                     <button onclick="openScannerModalDirect()" class="bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-md transition">
                         <i class="fa-solid fa-camera"></i>
                         <span class="hidden sm:inline">Camera Scan</span>
@@ -514,7 +578,6 @@
   <div id="rc-ocr-out"></div>
  </div>
 </div></div>
-</div>
 
 <div id="tab-ledger" class="tab-content flex-1 overflow-y-auto p-4 md:p-6 hidden">
                 <div class="max-w-6xl w-full mx-auto space-y-6">
@@ -1956,29 +2019,39 @@ function doGet(e) {
         let qrAutoEntryScanner = null;
         let qrAutoEntryStream = null;
 
-        window.onload = function() {
-            ensurePosForm();
-            applyNightVisionTheme(isNightVision);
-            checkAuthSession();
-            renderFormSelector();
-            renderActiveFormFields();
-            renderDesignerFormList();
-            renderFormEditorWorkspace();
-            renderLedgerTable();
-            initSatNavLeafletMap();
-            renderGpsTable();
-            renderTransmissionsOverview();
-            renderUsersTable();
-            renderMessengerUsersList();
-            updateSidebarStats();
-            loadSettingsToUI();
-            updateGpsTrackerUI();
-            loadGeofenceUI();
-            updateSatNavPointsDisplay();
-
-            if (autoGpsEnabled) startAutoGpsTracker();
-            startSheetAutoPull();
-        };
+        // Start-up: runs as soon as the page is parsed (NOT after every CDN file has downloaded),
+        // and each step is isolated so one failure can no longer stop the other modules.
+        let __appInited = false;
+        function __runAppInit() {
+            if (__appInited) return; __appInited = true;
+            try { ensurePosForm(); } catch (e) { console.error('Init step failed:', e); }
+            try { applyNightVisionTheme(isNightVision); } catch (e) { console.error('Init step failed:', e); }
+            try { checkAuthSession(); } catch (e) { console.error('Init step failed:', e); }
+            try { renderFormSelector(); } catch (e) { console.error('Init step failed:', e); }
+            try { renderActiveFormFields(); } catch (e) { console.error('Init step failed:', e); }
+            try { renderDesignerFormList(); } catch (e) { console.error('Init step failed:', e); }
+            try { renderFormEditorWorkspace(); } catch (e) { console.error('Init step failed:', e); }
+            try { renderLedgerTable(); } catch (e) { console.error('Init step failed:', e); }
+            try { initSatNavLeafletMap(); } catch (e) { console.error('Init step failed:', e); }
+            try { renderGpsTable(); } catch (e) { console.error('Init step failed:', e); }
+            try { renderTransmissionsOverview(); } catch (e) { console.error('Init step failed:', e); }
+            try { renderUsersTable(); } catch (e) { console.error('Init step failed:', e); }
+            try { renderMessengerUsersList(); } catch (e) { console.error('Init step failed:', e); }
+            try { updateSidebarStats(); } catch (e) { console.error('Init step failed:', e); }
+            try { loadSettingsToUI(); } catch (e) { console.error('Init step failed:', e); }
+            try { updateGpsTrackerUI(); } catch (e) { console.error('Init step failed:', e); }
+            try { loadGeofenceUI(); } catch (e) { console.error('Init step failed:', e); }
+            try { updateSatNavPointsDisplay(); } catch (e) { console.error('Init step failed:', e); }
+            try { if (autoGpsEnabled) startAutoGpsTracker(); } catch (e) { console.error('Init step failed:', e); }
+            try { startSheetAutoPull(); } catch (e) { console.error('Init step failed:', e); }
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', __runAppInit); else __runAppInit();
+        window.addEventListener('load', function () {   // late libraries (map) finish after the page is already usable
+            __runAppInit();
+            try { initSatNavLeafletMap(); } catch (e) {}
+            try { updateSatNavPointsDisplay(); } catch (e) {}
+        });
+        window.addEventListener('error', function (ev) { try { console.error('Script error:', ev.message); } catch (e) {} });
 
         function getLocalTimestamp() {
             const now = new Date();
@@ -7164,7 +7237,15 @@ function nextRef(commit){
   if(commit)localStorage.setItem(RS,String(n));
   return (cfg.prefix||'RCP').toUpperCase()+'-'+ds+'-'+pad(n,4);
 }
+function loadLib(test,urls){return new Promise(res=>{if(test()){res(true);return}
+  let i=0;const next=()=>{if(i>=urls.length){res(test());return}const sc=document.createElement('script');sc.src=urls[i++];sc.onload=()=>res(test());sc.onerror=next;document.head.appendChild(sc)};next()})}
+const libsReady=()=>Promise.all([
+  loadLib(()=>typeof QRCode!=='undefined',['https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js','https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js']),
+  loadLib(()=>typeof JsBarcode!=='undefined',['https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js','https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.5/JsBarcode.all.min.js'])]);
 function qrUrl(text){
+  try{return qrUrl0(text)}catch(e){return ''}
+}
+function qrUrl0(text){
   const b=buildQrMatrix(text);if(!b)return '';
   const Q=4,t=b.n+Q*2,sc=6,c=document.createElement('canvas');c.width=c.height=t*sc;
   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';
@@ -7207,7 +7288,7 @@ function receiptHtml(form,ref,n,total,paper,c2,issued){
     else b='<div class="wr"></div>';
     return '<div class="r"><div class="lb">'+L+':</div>'+b+'</div>';
   }).join('');
-  return '<div class="rc'+(s58?' s58':'')+(c2?' c2':'')+'"><div class="hd"><div><div class="org">'+escHtml(cfg.org)+'</div><div class="ttl">RECEIPT FORM — '+escHtml(form.name)+'</div><div class="ref">'+escHtml(ref)+'</div><div class="meta">Copy '+n+' of '+total+' · Issued '+escHtml(issued)+'</div></div><img class="qr" src="'+qr+'"></div>'
+  return '<div class="rc'+(s58?' s58':'')+(c2?' c2':'')+'"><div class="hd"><div><div class="org">'+escHtml(cfg.org)+'</div><div class="ttl">RECEIPT FORM — '+escHtml(form.name)+'</div><div class="ref">'+escHtml(ref)+'</div><div class="meta">Copy '+n+' of '+total+' · Issued '+escHtml(issued)+'</div></div>'+(qr?'<img class="qr" src="'+qr+'">':'<div class="qr" style="border:1px dashed #000;font-size:7pt;padding:2mm">QR unavailable — check internet &amp; reprint</div>')+'</div>'
    +'<div class="bc">'+barSvg(ref)+'</div>'+rows
    +'<div class="sig"><div>Received by / Signature</div><div>Date &amp; Time</div></div>'
    +'<div class="ft">Write in CAPITAL LETTERS, one character per box, dark pen. Tick ONE option for lists. * = required. Scan the QR to open this form in Data Entry.</div></div>';
@@ -7224,7 +7305,8 @@ window.rcSave=()=>{
   cfg.prefix=($('rc-prefix').value||'RCP').replace(/[^A-Za-z0-9]/g,'').toUpperCase()||'RCP';cfg.perPage=+$('rc-pp').value||1;cfg.org=$('rc-org').value||'ULLSWATER CORPORATION';
   persist();preview();
 };
-function preview(){
+function preview(){try{preview0()}catch(e){console.error(e);$('rc-preview').innerHTML='<div class="p-6 text-red-600 text-sm">Preview error: '+escHtml(e.message)+'</div>'}}
+function preview0(){
   const f=curForm();if(!f){$('rc-preview').innerHTML='<div class="p-6 text-slate-500 text-sm">No form available.</div>';return}
   const t=new Date().toLocaleDateString();
   $('rc-preview').innerHTML='<style>'+CSS+'</style>'+receiptHtml(f,nextRef(false),1,cfg.copies,cfg.paper,false,t);
@@ -7244,7 +7326,8 @@ function print(recs,paper){
   fr.contentDocument.open();fr.contentDocument.write(doc);fr.contentDocument.close();
   setTimeout(()=>{fr.contentWindow.focus();fr.contentWindow.print()},500);setTimeout(()=>fr.remove(),120000);
 }
-window.rcIssue=doPrint=>{
+window.rcIssue=async doPrint=>{
+  if(!(await libsReady())){showToast('QR library could not load — check your internet connection','error');return}
   rcSave();const f=curForm();if(!f){showToast('Create a form first','error');return}
   const t=new Date().toLocaleString(),made=[];
   for(let i=0;i<cfg.qty;i++)made.push({ref:nextRef(true),formId:f.id,copies:cfg.copies,issued:t,by:activeUser||'admin'});
@@ -7252,7 +7335,7 @@ window.rcIssue=doPrint=>{
   showToast(made.length+' reference(s) assigned','success');
   if(doPrint)print(made.slice().reverse(),cfg.paper);
 };
-window.rcReprint=ref=>{const r=list.find(x=>x.ref===ref);if(r)print([r],cfg.paper)};
+window.rcReprint=async ref=>{await libsReady();const r=list.find(x=>x.ref===ref);if(r)print([r],cfg.paper)};
 window.rcCopies=(ref,v)=>{const r=list.find(x=>x.ref===ref);if(r){r.copies=Math.max(1,Math.min(20,+v||1));persist()}};
 window.rcDel=ref=>{list=list.filter(x=>x.ref!==ref);persist();render()};
 window.rcClear=()=>{if(confirm('Clear the list of assigned references? Logged entries are not affected.')){list=[];persist();render()}};
@@ -7266,15 +7349,16 @@ function render(){
     +'<td class="p-3 text-right whitespace-nowrap"><button onclick="rcReprint(\''+r.ref+'\')" class="bg-slate-800 text-blue-300 px-2 py-1 rounded mr-1" title="Print again"><i class="fa-solid fa-print"></i></button><button onclick="rcDel(\''+r.ref+'\')" class="bg-slate-800 text-red-400 px-2 py-1 rounded" title="Remove"><i class="fa-solid fa-trash"></i></button></td></tr>';
   }).join(''):'<tr><td colspan="6" class="p-6 text-center text-slate-500">No references assigned yet.</td></tr>';
 }
-window.rcInit=()=>{
+window.rcInit=()=>{rcInit0();libsReady().then(ok=>{if(ok)preview()})};
+function rcInit0(){
   const fs=rcForms();if(!fs.find(f=>f.id===cfg.formId))cfg.formId=(fs.find(f=>f.id===activeFormId)||fs[0]||{}).id||'';
   $('rc-form').innerHTML=fs.map(f=>'<option value="'+escHtml(f.id)+'"'+(f.id===cfg.formId?' selected':'')+'>'+escHtml(f.name)+'</option>').join('');
   $('rc-qty').value=cfg.qty;$('rc-copies').value=cfg.copies;$('rc-prefix').value=cfg.prefix;$('rc-pp').value=String(cfg.perPage);$('rc-org').value=cfg.org;
   paperBtns();preview();render();
-};
+}
 /* ---- Read a filled-in receipt: QR for reference + OCR for handwriting ---- */
 const st=t=>{$('rc-ocr-status').innerText=t};
-window.rcRead=async ev=>{
+window.rcRead=async ev=>{await Promise.all([loadLib(()=>typeof ZXing!=='undefined',['https://unpkg.com/@zxing/library@latest']),loadLib(()=>typeof Tesseract!=='undefined',['https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'])]);
   const file=ev.target.files[0];if(!file)return;
   const url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file)});
   let ref='';st('Reading QR code…');
@@ -7309,6 +7393,28 @@ window.rcSend=(ref,formId)=>{
   if(ref){pendingScanRef=ref;setScannedRefField(ref,'')}
   triggerFieldCalculations();showToast('Values loaded — review and save the entry','success');
 };
+})();
+</script>
+
+<script>
+/* ===== responsive helpers ===== */
+(function(){
+  function fit(){
+    try{
+      var pv=document.getElementById('rc-preview'); if(!pv||!pv.parentElement) return;
+      var host=pv.parentElement.parentElement; pv.style.setProperty('--rc-zoom','1');
+      var w=pv.scrollWidth, avail=host.clientWidth-24;
+      if(w>0&&avail>0&&w>avail) pv.style.setProperty('--rc-zoom',(avail/w).toFixed(3));
+    }catch(e){}
+  }
+  window.rcFitPreview=fit;
+  function centerActive(){ try{ var b=document.querySelector('.nav-btn.bg-blue-600'); if(b&&b.scrollIntoView) b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); }catch(e){} }
+  var _sw=window.switchTab;
+  if(typeof _sw==='function'){ window.switchTab=function(t){ var r=_sw.apply(this,arguments); setTimeout(function(){centerActive();fit();},60); return r; }; }
+  window.addEventListener('resize',function(){fit();}); window.addEventListener('orientationchange',function(){setTimeout(fit,200)});
+  document.addEventListener('change',function(e){ if(e.target&&/^rc-/.test(e.target.id||'')) setTimeout(fit,80); });
+  document.addEventListener('click',function(e){ if(e.target&&e.target.closest&&e.target.closest('#rc-p-a4,#rc-p-58')) setTimeout(fit,80); });
+  setTimeout(fit,500);
 })();
 </script>
 </body>
