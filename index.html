@@ -553,7 +553,46 @@
     <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Tickets to assign</label><input type="number" id="rc-qty" min="1" max="200" onchange="rcSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-sm rounded-lg px-3 py-2"></div>
     <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Copies each</label><input type="number" id="rc-copies" min="1" max="20" onchange="rcSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-sm rounded-lg px-3 py-2"></div>
     <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Ref prefix</label><input type="text" id="rc-prefix" maxlength="8" onchange="rcSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-sm rounded-lg px-3 py-2 font-mono uppercase"></div></div>
-   <div id="rc-pp-wrap"><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">A4 copies per sheet</label><select id="rc-pp" onchange="rcSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-sm rounded-lg px-3 py-2"><option value="1">1 per sheet (full page)</option><option value="2">2 per sheet (cut line, best for ≤ 8 fields)</option></select></div>
+   <div id="rc-pp-wrap"><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">A4 receipts per sheet</label><select id="rc-pp" onchange="rcSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-sm rounded-lg px-3 py-2"><option value="1">1 per sheet (full page)</option><option value="2">2 per sheet (1 horizontal cut)</option><option value="3">3 per sheet (2 horizontal cuts)</option><option value="4">4 per sheet (2 × 2, cross cut)</option><option value="8">8 per sheet (2 × 4, cut guides)</option></select>
+    <label class="flex items-center gap-2 mt-2 text-[11px] text-slate-300 cursor-pointer"><input type="checkbox" id="rc-cut" onchange="rcSave()" checked class="accent-blue-500"> Print cut-line guides (✂) between receipts</label></div>
+   <details id="rc-lh-wrap" class="border border-blue-500/40 bg-blue-900/10 rounded-xl p-3">
+ <summary class="text-xs font-bold text-blue-300 cursor-pointer"><i class="fa-solid fa-pen-ruler mr-1"></i>LETTERHEAD &amp; TEXT DESIGNER (logo, headings, footnotes)</summary>
+ <div class="space-y-2 mt-3">
+  <div class="grid grid-cols-3 gap-2 items-end">
+   <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700 cursor-pointer col-span-2 text-center"><i class="fa-solid fa-image mr-1"></i>Attach logo<input type="file" accept="image/*" class="hidden" onchange="rcLhLogo(event)"></label>
+   <button onclick="rcLhClearLogo()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700 cursor-pointer">Remove logo</button></div>
+  <div class="grid grid-cols-3 gap-2">
+   <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Logo position</label><select id="lh-pos" onchange="lhSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"><option value="left">Left</option><option value="right">Right</option><option value="none">Hidden</option></select></div>
+   <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Logo height mm</label><input type="number" id="lh-h" min="5" max="30" onchange="lhSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"></div>
+   <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Text align</label><select id="lh-align" onchange="lhSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option></select></div></div>
+  <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Company name (header)</label><input type="text" id="lh-org" onchange="lhSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"></div>
+  <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Tagline / sub-heading</label><input type="text" id="lh-tag" onchange="lhSave()" placeholder="e.g. Fleet &amp; Logistics Services" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"></div>
+  <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Address / contact lines</label><textarea id="lh-addr" rows="2" onchange="lhSave()" placeholder="Address · Tel · Email · TIN" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"></textarea></div>
+  <div class="grid grid-cols-3 gap-2">
+   <div class="col-span-2"><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Document title</label><input type="text" id="lh-title" onchange="lhSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"></div>
+   <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Colour</label><input type="color" id="lh-ac" onchange="lhSave()" class="w-full h-8 bg-slate-950 border border-slate-700 rounded-lg"></div></div>
+  <label class="flex items-center gap-2 text-[11px] text-slate-300"><input type="checkbox" id="lh-showform" onchange="lhSave()" class="accent-blue-500"> Show form-name badge</label>
+  <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Extra lines under header <span class="normal-case text-slate-500 font-normal"># heading · ## sub-heading · plain = note</span></label><textarea id="lh-extra" rows="3" onchange="lhSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5 font-mono"></textarea></div>
+  <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Footnote (replaces default footer text)</label><textarea id="lh-foot" rows="2" onchange="lhSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"></textarea></div>
+  <button onclick="rcLhReset()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700 cursor-pointer">Reset letterhead</button>
+ </div></details>
+   <div id="rc-bk-wrap" class="border border-emerald-600/40 bg-emerald-900/10 rounded-xl p-3 space-y-2">
+ <label class="flex items-center gap-2 text-xs font-bold text-emerald-300 cursor-pointer"><input type="checkbox" id="rc-bk-on" onchange="rcBkSave()" class="accent-emerald-500"> BOOKLET MODE — carbonless sets, 2×2 cross-cut</label>
+ <div id="rc-bk-opts" class="space-y-2">
+  <div class="grid grid-cols-3 gap-2">
+   <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Sheets to print</label><input type="number" id="rc-bk-sheets" min="4" max="400" onchange="rcBkSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"></div>
+   <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Copies / set</label><select id="rc-bk-copies" onchange="rcBkSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+   <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Preview sheet</label><input type="number" id="rc-bk-pv" min="1" onchange="rcBkSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"></div></div>
+  <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Copy colours (top → bottom)</label><div class="grid grid-cols-4 gap-1"><select id="rc-bk-c1" onchange="rcBkSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"></select><select id="rc-bk-c2" onchange="rcBkSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"></select><select id="rc-bk-c3" onchange="rcBkSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"></select><select id="rc-bk-c4" onchange="rcBkSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"></select></div></div>
+  <div class="grid grid-cols-2 gap-2">
+   <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Print order</label><select id="rc-bk-order" onchange="rcBkSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"><option value="collated">Pre-collated (W→Y→P→B repeat)</option><option value="bycolor">By colour (all white, then yellow…)</option></select></div>
+   <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Glue / binding edge</label><select id="rc-bk-bind" onchange="rcBkSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"><option value="top">Top (short edge)</option><option value="left">Left (long edge)</option><option value="none">None</option></select></div></div>
+  <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Booklet size</label><select id="rc-bk-size" onchange="rcBkSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"><option value="1">1 cut stack = 1 booklet</option><option value="2">2 cut stacks = 1 booklet</option><option value="4">All 4 stacks = 1 booklet</option></select></div>
+  <div class="grid grid-cols-2 gap-2">
+   <button onclick="rcBkIssue(true)" class="col-span-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold py-2.5 rounded-xl"><i class="fa-solid fa-book mr-1.5"></i>Assign numbers &amp; print booklet</button>
+   <button onclick="rcBkIssue(false)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold py-2 rounded-xl border border-slate-700">Assign only</button>
+   <button onclick="rcBkGuide()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold py-2 rounded-xl border border-slate-700"><i class="fa-solid fa-scissors mr-1"></i>Print cutting guide</button></div>
+ </div></div>
    <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Header name</label><input type="text" id="rc-org" onchange="rcSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-sm rounded-lg px-3 py-2"></div>
    <div class="text-[11px] text-slate-400 font-mono" id="rc-summary"></div>
    <div class="grid grid-cols-2 gap-2">
@@ -564,6 +603,7 @@
   <div class="xl:col-span-3 bg-slate-900 border border-slate-800 rounded-2xl p-4">
    <div class="flex items-center justify-between mb-2"><h4 class="text-xs font-bold text-white uppercase tracking-wider">Live preview</h4><span class="text-[10px] text-slate-500 font-mono">updates with the form designer</span></div>
    <div class="overflow-auto bg-slate-200 rounded-xl p-3 flex justify-center"><div id="rc-preview" class="bg-white shadow-xl"></div></div>
+   <div id="rc-bk-plan" class="hidden mt-3 bg-white text-slate-900 rounded-xl p-4 text-xs"></div>
   </div>
  </div>
  <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
@@ -572,8 +612,15 @@
  </div>
  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
   <h4 class="text-xs font-bold text-white uppercase tracking-wider"><i class="fa-solid fa-camera text-amber-400 mr-1.5"></i>Read a filled-in receipt (photo / scan)</h4>
-  <p class="text-[11px] text-slate-400">Reads the QR for the reference and runs OCR on the handwriting. Handwriting OCR is only a guess — always check the values below, then send them to Data Entry.</p>
-  <input type="file" accept="image/*" capture="environment" onchange="rcRead(event)" class="text-xs text-slate-300">
+  <p class="text-[11px] text-slate-400">Photograph or scan a filled-in receipt. <b class="text-amber-300">AI vision</b> reads handwriting far better than normal OCR: it uses the form's own field list, understands tick-boxes and comb boxes, flags low-confidence fields, and fills Data Entry after you check it. <b>Basic OCR</b> works without a key but is only a rough guess.</p>
+  <div class="grid md:grid-cols-3 gap-2">
+   <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Reading engine</label><select id="sc-engine" onchange="scSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5"><option value="ai">AI vision (best)</option><option value="basic">Basic OCR (Tesseract)</option></select></div>
+   <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Anthropic API key</label><input type="password" id="sc-key" onchange="scSave()" placeholder="sk-ant-…" autocomplete="off" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5 font-mono"></div>
+   <div><label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Model</label><input type="text" id="sc-model" onchange="scSave()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5 font-mono"></div></div>
+  <p class="text-[10px] text-slate-500">The key stays in this browser only. Images are sent straight from this device to Anthropic for reading (usage is billed to your account). Use a key with a spend limit.</p>
+  <div class="flex flex-wrap gap-2">
+   <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700 cursor-pointer"><i class="fa-solid fa-camera mr-1"></i>Take photo<input type="file" accept="image/*" capture="environment" onchange="rcRead(event)" class="hidden"></label>
+   <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700 cursor-pointer"><i class="fa-solid fa-file-image mr-1"></i>Choose image / scan<input type="file" accept="image/*" onchange="rcRead(event)" class="hidden"></label></div>
   <div id="rc-ocr-status" class="text-[11px] font-mono text-slate-400"></div>
   <div id="rc-ocr-out"></div>
  </div>
@@ -7222,7 +7269,7 @@ ${tx('footer', 'Footer text (blank = “System-generated statement · Ullswater 
 const RK='ullswater_receipts',RS='ullswater_receipt_seq',RC='ullswater_receipt_cfg';
 const $=id=>document.getElementById(id);
 const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-let cfg=Object.assign({formId:'',paper:'a4',copies:2,qty:1,prefix:'RCP',perPage:1,org:'ULLSWATER CORPORATION'},jget(RC,{}));
+let cfg=Object.assign({formId:'',paper:'a4',copies:2,qty:1,prefix:'RCP',perPage:1,cut:true,org:'ULLSWATER CORPORATION'},jget(RC,{}));
 let list=jget(RK,[]);
 const persist=()=>{try{localStorage.setItem(RK,JSON.stringify(list));localStorage.setItem(RC,JSON.stringify(cfg))}catch(e){showToast('Storage full','error')}};
 const rcForms=()=>forms.filter(f=>!f.gsTab);
@@ -7231,9 +7278,9 @@ const csvq=v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v;
 const pad=(n,l)=>String(n).padStart(l,'0');
 const skip=f=>f.hidden||/image|photo|file|signature/i.test(f.type||'');
 
-function nextRef(commit){
+function nextRef(commit,off){
   const d=new Date(),ds=d.getFullYear()+pad(d.getMonth()+1,2)+pad(d.getDate(),2);
-  const n=(parseInt(localStorage.getItem(RS)||'0',10)||0)+1;
+  const n=(parseInt(localStorage.getItem(RS)||'0',10)||0)+1+(off||0);
   if(commit)localStorage.setItem(RS,String(n));
   return (cfg.prefix||'RCP').toUpperCase()+'-'+ds+'-'+pad(n,4);
 }
@@ -7256,75 +7303,196 @@ function barSvg(ref){
   try{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
   JsBarcode(s,ref,{format:'CODE128',width:1.6,height:28,displayValue:false,margin:0});return s.outerHTML}catch(e){return ''}
 }
-const CSS=`.rc{font-family:Arial,Helvetica,sans-serif;color:#000;background:#fff;box-sizing:border-box;padding:8mm;width:190mm;max-width:100%;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.rc *{box-sizing:border-box}.rc .hd{display:flex;justify-content:space-between;gap:4mm;border-bottom:2px solid #000;padding-bottom:3mm}
-.rc .org{font-weight:800;font-size:13pt}.rc .ttl{font-size:10pt;font-weight:700;margin-top:1mm}
-.rc .ref{font:800 14pt 'Courier New',monospace;background:#fef08a;display:inline-block;padding:1mm 2mm;margin:2mm 0;border:1px solid #000}
-.rc .meta{font-size:8.5pt}.rc .qr{width:32mm;height:32mm;image-rendering:pixelated}.rc .bc{text-align:center;margin:2mm 0}.rc .bc svg{max-width:100%;height:9mm}
-.rc .r{display:grid;grid-template-columns:34% 1fr;gap:2mm;align-items:center;margin:2mm 0;break-inside:avoid}
-.rc .lb{font-weight:700;font-size:9.5pt}.rc .wr{border:1.3px solid #000;height:9mm}
-.rc .cb{display:inline-block;width:6mm;height:8.5mm;border:1.3px solid #000;margin-right:-1.3px}.rc .sep{display:inline-block;width:4mm;text-align:center;font-weight:800}
-.rc .op{display:inline-flex;align-items:center;margin:0 4mm 1.5mm 0;font-size:9.5pt}.rc .op i{width:4mm;height:4mm;border:1.3px solid #000;margin-right:1.5mm;display:inline-block}
-.rc .auto{background:repeating-linear-gradient(45deg,#e5e5e5,#e5e5e5 2px,#fff 2px,#fff 6px);border:1px dashed #444;font-size:8pt;padding:2mm}
-.rc .sig{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:8mm;font-size:8pt}.rc .sig div{border-top:1.3px solid #000;padding-top:1mm}
-.rc .ft{margin-top:3mm;font-size:7.5pt;border-top:1px dashed #000;padding-top:2mm;line-height:1.3}
-.rc.s58{width:58mm;padding:2mm;font-size:8.5pt}.rc.s58 .hd{flex-direction:column-reverse;align-items:center;text-align:center}.rc.s58 .qr{width:38mm;height:38mm}.rc.s58 .org{font-size:10pt}.rc.s58 .ref{font-size:9.5pt}
-.rc.s58 .r{grid-template-columns:1fr;gap:1mm;margin:1.6mm 0}.rc.s58 .wr{height:7mm}.rc.s58 .cb{width:3.8mm;height:6mm}.rc.s58 .sep{width:2.5mm}.rc.s58 .sig{grid-template-columns:1fr;gap:5mm}
-.rc.c2{height:139mm;overflow:hidden;padding:5mm 8mm;border-bottom:1px dashed #000}.rc.c2 .r{margin:1mm 0}.rc.c2 .wr{height:7mm}.rc.c2 .cb{height:6.5mm}.rc.c2 .qr{width:26mm;height:26mm}.rc.c2 .sig{margin-top:3mm}`;
+const GRID={1:[1,1],2:[1,2],3:[1,3],4:[2,2],8:[2,4]};   /* [columns, rows] of receipts on one A4 sheet */
+const COLS={1:[1,2],2:[1,2,3],3:[2,3,4],4:[1,2],8:[1,2]}; /* field-column options tried by the auto-fit, fewest first */
+const SC='<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L21 18M8.6 16.4L21 6"/></svg>';
+const CSS=`.rcpg{position:relative;width:210mm;height:296mm;padding:7mm;background:#fff;overflow:hidden;box-sizing:border-box;page-break-after:always;break-after:page;font-family:Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rcpg:last-child{page-break-after:auto;break-after:auto}
+.rcgrid{display:grid;width:196mm;height:282mm}
+.rccut{position:absolute;z-index:2}
+.rccut.h{left:4mm;right:4mm;height:0;border-top:.3mm dashed #222}
+.rccut.v{top:4mm;bottom:4mm;width:0;border-left:.3mm dashed #222}
+.rccut svg{position:absolute;width:3.8mm;height:3.8mm;background:#fff}
+.rccut.h svg{left:0;top:-1.9mm}.rccut.v svg{top:0;left:-1.9mm;transform:rotate(90deg)}
+.rcframe{position:absolute;left:7mm;top:7mm;width:196mm;height:282mm;border:.25mm dashed #999;z-index:1;pointer-events:none}
+.rcnote{position:absolute;left:0;right:0;top:291mm;text-align:center;font-size:6pt;letter-spacing:.6px;color:#555;text-transform:uppercase}
+.rc{--ac:#14305a;position:relative;min-width:0;min-height:0;font-family:Arial,Helvetica,sans-serif;color:#000;background:#fff;font-size:9pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rc *{box-sizing:border-box}
+.rc .rin{transform-origin:0 0;padding:3.5mm 4mm}
+.rc .hd{display:flex;justify-content:space-between;align-items:center;gap:3mm;border-bottom:.8mm solid var(--ac);padding-bottom:2mm}
+.rc .org{font-weight:800;font-size:13pt;letter-spacing:.3px;color:var(--ac);line-height:1.1}
+.rc .ttl{font-size:7.5pt;font-weight:700;letter-spacing:2px;color:#444;margin-top:1mm;text-transform:uppercase}
+.rc .frm{display:inline-block;margin-top:1.5mm;padding:.7mm 2.2mm;background:var(--ac);color:#fff;font-weight:700;font-size:8.5pt;border-radius:.8mm}
+.rc .qr{width:26mm;height:26mm;flex:none;image-rendering:pixelated}
+.rc .qr.nq{border:.3mm dashed #000;font-size:6.5pt;padding:1.5mm}
+.rc .rb{display:flex;flex-wrap:wrap;gap:.3mm;background:#000;border:.3mm solid #000;margin:2mm 0 1.5mm}
+.rc .rb span{white-space:nowrap}
+.rc .rb>div{flex:1 1 22mm;background:#fff;padding:.8mm 1.8mm}.rc .rb>div.rf{flex:2 1 44mm;background:#fef9c3}
+.rc small{display:block;font-size:5.8pt;letter-spacing:.8px;color:#555;text-transform:uppercase;font-weight:700}
+.rc .rb span{font-size:8pt;font-weight:700}.rc .rb b{font:800 11.5pt 'Courier New',monospace;letter-spacing:.3px}
+.rc .bc{text-align:center;margin:1.2mm 0 0}.rc .bc svg{max-width:100%;height:8mm}
+.rc .sec{background:var(--ac);color:#fff;font-weight:700;font-size:7.2pt;letter-spacing:1.6px;padding:.8mm 2mm;margin:2mm 0 1.6mm;text-transform:uppercase}
+.rc .fg{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:1.8mm 4mm}
+.rc .f{min-width:0;break-inside:avoid}.rc .f.w{grid-column:1/-1}
+.rc .lb{font-weight:700;font-size:7.4pt;color:#111;margin-bottom:.7mm;text-transform:uppercase;letter-spacing:.3px}
+.rc .lb i{font-style:normal;color:#b91c1c}.rc .lb em{font-style:normal;font-weight:400;color:#666;text-transform:none;letter-spacing:0;font-size:6.5pt;margin-left:1mm}
+.rc .wr{border:.3mm solid #000;height:7.5mm;border-radius:.6mm}
+.rc .cbr{display:flex;align-items:center}
+.rc .cb{flex:1 1 0;min-width:0;max-width:6.2mm;height:7.5mm;border:.3mm solid #000;margin-right:-.3mm}
+.rc .sep{flex:none;width:3.5mm;text-align:center;font-weight:800}
+.rc .op{display:inline-flex;align-items:center;margin:0 3.5mm 1mm 0;font-size:8pt}
+.rc .op i{width:3.6mm;height:3.6mm;border:.3mm solid #000;margin-right:1.3mm;display:inline-block;flex:none}
+.rc .auto{background:repeating-linear-gradient(45deg,#ececec,#ececec 1.2mm,#fff 1.2mm,#fff 2.4mm);border:.3mm dashed #555;font-size:6.5pt;padding:2mm;color:#444;letter-spacing:.5px;height:7.5mm;display:flex;align-items:center}
+.rc .img{border:.3mm dashed #000;height:20mm;display:flex;align-items:center;justify-content:center;font-size:6.5pt;color:#666;letter-spacing:1px}
+.rc .sg{border:.3mm solid #000;height:13mm;position:relative}.rc .sg:after{content:"";position:absolute;left:3mm;right:3mm;bottom:3mm;border-bottom:.2mm solid #777}
+.rc .st{font-size:7.5pt;font-style:italic;color:#333;white-space:pre-line;border-left:.8mm solid var(--ac);padding-left:2mm}
+.rc .rm{border:.3mm solid #000;height:13mm;background:repeating-linear-gradient(transparent,transparent 4.4mm,#bbb 4.4mm,#bbb 4.7mm)}
+.rc .sig{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:7mm}
+.rc .sig div{border-top:.3mm solid #000;padding-top:.8mm;font-size:6.2pt;text-align:center;letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+.rc .ft{margin-top:2.2mm;border-top:.25mm dashed #888;padding-top:1mm;font-size:5.8pt;color:#444;line-height:1.35;display:flex;justify-content:space-between;gap:3mm}
+.rc .ft b{white-space:nowrap;font-family:'Courier New',monospace}
+.rc.L1 .qr{width:30mm;height:30mm}.rc.L1 .rm{height:26mm}.rc.L1 .sig{margin-top:12mm}.rc.L1 .org{font-size:16pt}
+.rc.L2 .rm{height:14mm}
+.rc.L3 .qr,.rc.L4 .qr{width:22mm;height:22mm}.rc.L3 .bc svg,.rc.L4 .bc svg{height:6.5mm}.rc.L3 .sig,.rc.L4 .sig{margin-top:5mm}
+.rc.L3 .rin{padding:2.5mm 3.5mm}.rc.L3 .qr{width:19mm;height:19mm}.rc.L3 .bc svg{height:5mm}.rc.L3 .wr,.rc.L3 .cb,.rc.L3 .auto{height:6.4mm}.rc.L3 .sig{margin-top:4mm}.rc.L3 .fg{gap:1.4mm 4mm}
+.rc.L8 .rin{padding:2mm 2.5mm}.rc.L8 .qr{width:19mm;height:19mm}.rc.L8 .org{font-size:10pt}.rc.L8 .ttl{display:none}
+.rc.L8 .hd{padding-bottom:1mm;border-bottom-width:.5mm}.rc.L8 .frm{margin-top:.6mm;font-size:7pt;padding:.4mm 1.5mm}
+.rc.L8 .rb{margin:1mm 0 .6mm}.rc.L8 .rb>div{padding:.4mm 1.2mm}.rc.L8 .rb b{font-size:9.5pt}.rc.L8 .rb span{font-size:7pt}.rc.L8 .rb small{font-size:4.8pt}
+.rc.L8 .bc{margin:.4mm 0 0}.rc.L8 .bc svg{height:3.8mm}
+.rc.L8 .sec{padding:.4mm 1.5mm;margin:1mm 0 .8mm;font-size:6.3pt}.rc.L8 .fg{gap:.9mm 3mm}
+.rc.L8 .lb{font-size:6.6pt;margin-bottom:.3mm}.rc.L8 .wr,.rc.L8 .cb,.rc.L8 .auto{height:5.6mm}
+.rc.L8 .op{font-size:7pt;margin:0 2.5mm .3mm 0}.rc.L8 .op i{width:3mm;height:3mm}
+.rc.L8 .sig{margin-top:2.2mm}.rc.L8 .sig div{font-size:5.4pt}.rc.L8 .ft{margin-top:.8mm;padding-top:.5mm;font-size:4.8pt}
+.rc.L8 .img{height:12mm}.rc.L8 .sg{height:9mm}
+.rc.s58{width:58mm}.rc.s58 .rin{padding:2mm}.rc.s58 .hd{flex-direction:column-reverse;align-items:center;text-align:center}.rc.s58 .qr{width:38mm;height:38mm}.rc.s58 .org{font-size:10pt}
+.rc.s58 .rb>div,.rc.s58 .rb>div.rf{flex:1 1 100%}.rc.s58 .fg{--cols:1}.rc.s58 .sig{grid-template-columns:1fr;gap:6mm}.rc.s58 .rm{height:14mm}
+.rc .hdt{flex:1;min-width:0}.rc .lhlogo{width:auto;max-width:34mm;object-fit:contain;flex:none}.rc .hd{gap:2.5mm}
+.rc .lhtag{font-size:7.5pt;font-weight:700;color:#333;margin-top:.6mm}.rc .lhad{font-size:6.4pt;color:#444;line-height:1.3;margin-top:.6mm}
+.rc .lhx{margin-top:1.5mm;text-align:center}.rc .lhx1{font-weight:800;font-size:10pt;letter-spacing:.5px;text-transform:uppercase}.rc .lhx2{font-weight:700;font-size:8pt;color:#333}.rc .lhx3{font-size:6.8pt;color:#444;line-height:1.3}
+.rc.L8 .lhad,.rc.L8 .lhx{display:none}`;
 
-function comb(n,fmt){
-  if(fmt==='date')return '<span class="cb"></span><span class="cb"></span><span class="sep">/</span><span class="cb"></span><span class="cb"></span><span class="sep">/</span><span class="cb"></span><span class="cb"></span><span class="cb"></span><span class="cb"></span>';
-  return '<span class="cb"></span>'.repeat(n);
+const cbs=n=>'<span class="cb"></span>'.repeat(n);
+const sp=t=>'<span class="sep">'+t+'</span>';
+const combDate=()=>cbs(2)+sp('/')+cbs(2)+sp('/')+cbs(4);
+const combTime=()=>cbs(2)+sp(':')+cbs(2);
+
+/* one field of the form -> one printable block (every field type of the Form Designer is covered) */
+function fieldHtml(f){
+  const t=f.type||'text',lab=escHtml(f.label||'')+(f.required?' <i>*</i>':''),opts=(f.options||[]).map(String);
+  let b,w=false,hint='';
+  if(t==='static')return '<div class="f w"><div class="st">'+escHtml(f.text||f.label||'')+'</div></div>';
+  if(t==='dropdown'||t==='list'){
+    b=opts.length?'<div>'+opts.map(o=>'<span class="op"><i></i>'+escHtml(o)+'</span>').join('')+'</div>':'<div class="wr"></div>';
+    if(t==='list')hint='tick all that apply';
+    w=t==='list'||opts.length>3||opts.join('').length>26;
+  }
+  else if(t==='checkbox'){b='<div><span class="op"><i></i>Yes</span></div>';hint='tick if applicable'}
+  else if(t==='computation'){b='<div class="auto">AUTO-COMPUTED — LEAVE BLANK</div>'}
+  else if(t==='date'){b='<div class="cbr">'+combDate()+'</div>';hint='DD / MM / YYYY'}
+  else if(t==='time'){b='<div class="cbr">'+combTime()+'</div>';hint='HH : MM'}
+  else if(t==='datetime'){b='<div class="cbr">'+combDate()+'<span class="sep"></span>'+combTime()+'</div>';w=true;hint='DD/MM/YYYY  HH:MM'}
+  else if(t==='stopwatch'){b='<div class="cbr">'+cbs(2)+sp(':')+cbs(2)+sp(':')+cbs(2)+'</div>';hint='HH : MM : SS'}
+  else if(t==='numbers'||/num/i.test(t)){b='<div class="cbr">'+cbs(10)+'</div>'}
+  else if(t==='image'){b='<div class="img">ATTACH / PASTE PHOTO HERE</div>';w=true}
+  else if(t==='signature'){b='<div class="sg"></div>';w=true}
+  else if(t==='barcode'||t==='nfc'){b='<div class="wr"></div>';hint=t==='nfc'?'tag ID':'code'}
+  else if(t==='location'){b='<div class="wr"></div>';hint='place / lat, long'}
+  else b='<div class="wr"></div>';
+  return '<div class="f'+(w?' w':'')+'"><div class="lb">'+lab+(hint?'<em>'+hint+'</em>':'')+'</div>'+b+'</div>';
 }
-function receiptHtml(form,ref,n,total,paper,c2,issued){
-  const s58=paper==='58mm';
+const ORD=['ORIGINAL','DUPLICATE','TRIPLICATE','QUADRUPLICATE'];
+const copyLabel=(n,total)=>(total<=1?'ORIGINAL':(ORD[n-1]||'COPY '+n))+' · '+n+' of '+total;
+
+function receiptHtml(form,ref,n,total,paper,pp,issued,by){
+  const s58=paper==='58mm',cls=s58?'s58':'L'+pp;
   const qr=qrUrl('Ticket_ID,FormName\n'+csvq(ref)+','+csvq(form.name));
-  const rows=form.fields.filter(f=>!skip(f)).map(f=>{
-    const L=escHtml(f.label)+(f.required?' *':'');let b;
-    if(f.type==='dropdown')b='<div>'+(f.options||[]).map(o=>'<span class="op"><i></i>'+escHtml(o)+'</span>').join('')+'</div>';
-    else if(f.type==='computation')b='<div class="auto">AUTO-COMPUTED — leave blank</div>';
-    else if(f.type==='date')b='<div>'+comb(0,'date')+'</div>';
-    else if(/num/i.test(f.type))b='<div>'+comb(s58?8:11)+'</div>';
-    else b='<div class="wr"></div>';
-    return '<div class="r"><div class="lb">'+L+':</div>'+b+'</div>';
-  }).join('');
-  return '<div class="rc'+(s58?' s58':'')+(c2?' c2':'')+'"><div class="hd"><div><div class="org">'+escHtml(cfg.org)+'</div><div class="ttl">RECEIPT FORM — '+escHtml(form.name)+'</div><div class="ref">'+escHtml(ref)+'</div><div class="meta">Copy '+n+' of '+total+' · Issued '+escHtml(issued)+'</div></div>'+(qr?'<img class="qr" src="'+qr+'">':'<div class="qr" style="border:1px dashed #000;font-size:7pt;padding:2mm">QR unavailable — check internet &amp; reprint</div>')+'</div>'
-   +'<div class="bc">'+barSvg(ref)+'</div>'+rows
-   +'<div class="sig"><div>Received by / Signature</div><div>Date &amp; Time</div></div>'
-   +'<div class="ft">Write in CAPITAL LETTERS, one character per box, dark pen. Tick ONE option for lists. * = required. Scan the QR to open this form in Data Entry.</div></div>';
+  const rows=form.fields.filter(f=>!f.hidden).map(fieldHtml).join('');
+  const small=!s58&&pp>=8;
+  return '<div class="rc '+cls+'"'+(s58?'':' data-cols="'+COLS[pp].join(',')+'"')+'><div class="rin">'
+   +lhHeader(form,qr)
+   +'<div class="rb"><div class="rf"><small>Reference No.</small><b>'+escHtml(ref)+'</b></div><div><small>Copy</small><span>'+escHtml(copyLabel(n,total))+'</span></div>'
+   +'<div><small>Date issued</small><span>'+escHtml(issued)+'</span></div><div><small>Issued by</small><span>'+escHtml(by||'')+'</span></div></div>'
+   +'<div class="bc">'+barSvg(ref)+'</div>'
+   +'<div class="sec">Receipt details</div><div class="fg">'+rows+'</div>'
+   +((s58||pp<=2)?'<div class="sec">Remarks</div><div class="rm"></div>':'')
+   +'<div class="sig"><div>Prepared by</div><div>Received by / Signature</div><div>Date &amp; time</div></div>'
+   +'<div class="ft"><span>'+(lhFoot()||(small?'Write in CAPITALS, one character per box. Scan QR to log in Data Entry.':'Write in CAPITAL LETTERS, one character per box, with a dark pen. Tick ONE option for lists unless stated. * = required. Scan the QR code to open this form in Data Entry.'))+'</span><b>'+escHtml(ref)+'</b></div>'
+   +'</div></div>';
 }
+
+/* one A4 sheet = pp receipts in a grid, with scissor / dashed cut guides between them */
+function sheetHtml(items,pp,guides){
+  const [C,R]=GRID[pp],W=196,H=282;let cells='';
+  for(let i=0;i<C*R;i++){const it=items[i];cells+=it?receiptHtml(it.f,it.ref,it.n,it.total,'a4',pp,it.issued,it.by):'<div class="rc empty"></div>'}
+  let g='';
+  if(guides&&pp>1){
+    for(let r=1;r<R;r++)g+='<div class="rccut h" style="top:'+(7+H/R*r)+'mm">'+SC+'</div>';
+    for(let c=1;c<C;c++)g+='<div class="rccut v" style="left:'+(7+W/C*c)+'mm">'+SC+'</div>';
+    g+='<div class="rcframe"></div><div class="rcnote">Cut along the dashed lines</div>';
+  }
+  return '<div class="rcpg"><div class="rcgrid" style="grid-template-columns:repeat('+C+',minmax(0,1fr));grid-template-rows:repeat('+R+',minmax(0,1fr))">'+cells+'</div>'+g+'</div>';
+}
+
+/* shrink-to-fit: picks the fewest field-columns that fit at a comfortable size, else the best fit; returns the smallest scale used */
+function fitAll(root){
+  let worst=1;
+  root.querySelectorAll('.rc').forEach(rc=>{
+    const rin=rc.querySelector('.rin'),fg=rc.querySelector('.fg');if(!rin||!fg)return;
+    if(rc.classList.contains('s58')){fg.style.setProperty('--cols',1);return}
+    const cs=rc.ownerDocument.defaultView.getComputedStyle(rc),W=rc.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0),H=rc.clientHeight-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0);if(!W||!H)return;
+    const opts=(rc.dataset.cols||'1').split(',').map(Number);let best=null;
+    for(const c of opts){
+      fg.style.setProperty('--cols',c);let k=1,ok=false;
+      for(let i=0;i<=24;i++){k=1-i*0.025;rin.style.width=(W/k)+'px';if(rin.offsetHeight*k<=H){ok=true;break}}
+      const r={c,k:ok?k:0.4,ok};
+      if(ok&&k>=0.85){best=r;break}
+      if(!best)best=r;else if(r.ok&&(!best.ok||r.k>best.k))best=r;else if(!r.ok&&!best.ok)best=r;
+    }
+    fg.style.setProperty('--cols',best.c);rin.style.width=(W/best.k)+'px';rin.style.transform='scale('+best.k+')';
+    if(best.k<worst)worst=best.k;
+  });
+  return worst;
+}
+const fitMsg=w=>w<0.62?' ⚠ Text is scaled to '+Math.round(w*100)+'% — this form has many fields for this layout; choose fewer receipts per sheet for easier handwriting.':'';
 
 function paperBtns(){
   const on='px-3 py-2 rounded-lg text-xs font-semibold bg-blue-600 text-white',off='px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700';
   $('rc-p-a4').className=cfg.paper==='a4'?on:off;$('rc-p-58').className=cfg.paper==='58mm'?on:off;
-  $('rc-pp-wrap').style.display=cfg.paper==='a4'?'':'none';
+  bkUi();
 }
 window.rcPaper=p=>{cfg.paper=p;persist();paperBtns();preview()};
 window.rcSave=()=>{
   cfg.formId=$('rc-form').value;cfg.qty=Math.max(1,Math.min(200,+$('rc-qty').value||1));cfg.copies=Math.max(1,Math.min(20,+$('rc-copies').value||1));
-  cfg.prefix=($('rc-prefix').value||'RCP').replace(/[^A-Za-z0-9]/g,'').toUpperCase()||'RCP';cfg.perPage=+$('rc-pp').value||1;cfg.org=$('rc-org').value||'ULLSWATER CORPORATION';
+  cfg.prefix=($('rc-prefix').value||'RCP').replace(/[^A-Za-z0-9]/g,'').toUpperCase()||'RCP';cfg.perPage=[1,2,3,4,8].includes(+$('rc-pp').value)?+$('rc-pp').value:1;cfg.cut=$('rc-cut').checked;cfg.org=$('rc-org').value||'ULLSWATER CORPORATION';
   persist();preview();
 };
 function preview(){try{preview0()}catch(e){console.error(e);$('rc-preview').innerHTML='<div class="p-6 text-red-600 text-sm">Preview error: '+escHtml(e.message)+'</div>'}}
 function preview0(){
-  const f=curForm();if(!f){$('rc-preview').innerHTML='<div class="p-6 text-slate-500 text-sm">No form available.</div>';return}
-  const t=new Date().toLocaleDateString();
-  $('rc-preview').innerHTML='<style>'+CSS+'</style>'+receiptHtml(f,nextRef(false),1,cfg.copies,cfg.paper,false,t);
-  const sheets=cfg.paper==='a4'?Math.ceil(cfg.qty*cfg.copies/cfg.perPage):cfg.qty*cfg.copies;
-  $('rc-summary').innerText=cfg.qty+' ticket(s) × '+cfg.copies+' copies = '+cfg.qty*cfg.copies+' printed '+(cfg.paper==='a4'?'copies on '+sheets+' A4 sheet(s)':'slips (58 mm roll)');
+  if(cfg.paper==='a4'&&bk().on)return bkPreview();
+  const f=curForm(),pv=$('rc-preview');if(!f){pv.innerHTML='<div class="p-6 text-slate-500 text-sm">No form available.</div>';return}
+  pv.style.setProperty('--rc-zoom','1');
+  const t=new Date().toLocaleDateString(),by=(typeof activeUser!=='undefined'&&activeUser)||'admin',a4=cfg.paper==='a4',pp=a4?cfg.perPage:1;
+  let body;
+  if(a4){const [C,R]=GRID[pp],items=[];for(let i=0;i<C*R;i++)items.push({f,ref:nextRef(false,Math.floor(i/cfg.copies)),n:i%cfg.copies+1,total:cfg.copies,issued:t,by});body=sheetHtml(items,pp,cfg.cut!==false)}
+  else body=receiptHtml(f,nextRef(false),1,cfg.copies,'58mm',1,t,by);
+  pv.innerHTML='<style>'+CSS+'</style>'+body;
+  const worst=fitAll(pv),sheets=a4?Math.ceil(cfg.qty*cfg.copies/pp):cfg.qty*cfg.copies;
+  $('rc-summary').innerText=cfg.qty+' ticket(s) × '+cfg.copies+' copies = '+cfg.qty*cfg.copies+' receipts → '+(a4?sheets+' A4 sheet(s), '+pp+' per sheet'+(pp>1&&cfg.cut!==false?', with cut guides':''):'slips (58 mm roll)')+(a4?fitMsg(worst):'');
+  if(window.rcFitPreview)setTimeout(window.rcFitPreview,30);
 }
 function print(recs,paper){
-  const pp=paper==='a4'?cfg.perPage:1,flat=[];
+  const a4=paper==='a4',pp=a4?cfg.perPage:1,flat=[];
   recs.forEach(r=>{for(let i=1;i<=r.copies;i++)flat.push([r,i])});
   let pages='';
-  for(let i=0;i<flat.length;i+=pp){
-    pages+='<div class="pg">'+flat.slice(i,i+pp).map(([r,n])=>{const f=forms.find(x=>x.id===r.formId);return f?receiptHtml(f,r.ref,n,r.copies,paper,pp===2,r.issued):''}).join('')+'</div>';
-  }
-  const pg=paper==='a4'?'@page{size:A4;margin:8mm}':'@page{size:58mm auto;margin:0}';
-  const doc='<!doctype html><html><head><meta charset="utf-8"><title>Receipt Forms</title><style>'+pg+'body{margin:0}.pg{page-break-after:always}.pg:last-child{page-break-after:auto}'+CSS+'</style></head><body>'+pages+'</body></html>';
-  const fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);
+  if(a4){for(let i=0;i<flat.length;i+=pp)pages+=sheetHtml(flat.slice(i,i+pp).map(([r,n])=>({f:forms.find(x=>x.id===r.formId),ref:r.ref,n,total:r.copies,issued:r.issued,by:r.by})).filter(x=>x.f),pp,cfg.cut!==false)}
+  else flat.forEach(([r,n])=>{const f=forms.find(x=>x.id===r.formId);if(f)pages+='<div class="rcpg58" style="page-break-after:always">'+receiptHtml(f,r.ref,n,r.copies,'58mm',1,r.issued,r.by)+'</div>'});
+  const pg=a4?'@page{size:A4;margin:0}':'@page{size:58mm auto;margin:0}';
+  const doc='<!doctype html><html><head><meta charset="utf-8"><title>Receipt Forms</title><style>'+pg+'html,body{margin:0;background:#fff}'+CSS+'</style></head><body>'+pages+'</body></html>';
+  const old=document.getElementById('rc-print-frame');if(old)old.remove();
+  const fr=document.createElement('iframe');fr.id='rc-print-frame';fr.style.cssText='position:fixed;right:0;bottom:0;width:210mm;height:297mm;border:0;opacity:0;pointer-events:none';document.body.appendChild(fr);
   fr.contentDocument.open();fr.contentDocument.write(doc);fr.contentDocument.close();
-  setTimeout(()=>{fr.contentWindow.focus();fr.contentWindow.print()},500);setTimeout(()=>fr.remove(),120000);
+  const w=a4?fitAll(fr.contentDocument):1;if(w<0.55)showToast('Text is very small for '+pp+' per sheet — choose fewer receipts per sheet','error');
+  setTimeout(()=>{fr.contentWindow.focus();fr.contentWindow.print()},600);setTimeout(()=>fr.remove(),180000);
 }
 window.rcIssue=async doPrint=>{
   if(!(await libsReady())){showToast('QR library could not load — check your internet connection','error');return}
@@ -7349,16 +7517,208 @@ function render(){
     +'<td class="p-3 text-right whitespace-nowrap"><button onclick="rcReprint(\''+r.ref+'\')" class="bg-slate-800 text-blue-300 px-2 py-1 rounded mr-1" title="Print again"><i class="fa-solid fa-print"></i></button><button onclick="rcDel(\''+r.ref+'\')" class="bg-slate-800 text-red-400 px-2 py-1 rounded" title="Remove"><i class="fa-solid fa-trash"></i></button></td></tr>';
   }).join(''):'<tr><td colspan="6" class="p-6 text-center text-slate-500">No references assigned yet.</td></tr>';
 }
+
+/* ===== BOOKLET MODE: 2x2 cross-cut, cut-and-stack imposition, carbonless colour sets ===== */
+const BKC={white:{n:'WHITE',ac:'#1f2937',tn:'#f3f4f6'},yellow:{n:'YELLOW',ac:'#a16207',tn:'#fde047'},pink:{n:'PINK',ac:'#be185d',tn:'#f9a8d4'},blue:{n:'BLUE',ac:'#1d4ed8',tn:'#93c5fd'},green:{n:'GREEN',ac:'#15803d',tn:'#86efac'},orange:{n:'ORANGE',ac:'#c2410c',tn:'#fdba74'}};
+const BKD={on:false,sheets:100,copies:4,order:'collated',bind:'top',size:1,pv:1,colors:['white','yellow','pink','blue']};
+const bk=()=>Object.assign({},BKD,cfg.bk||{});
+const BKCSS=`.bkpg{position:relative;width:210mm;height:296.5mm;background:#fff;overflow:hidden;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bkpg:last-child{page-break-after:auto;break-after:auto}
+.bkgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);width:210mm;height:296.5mm}
+.rc.bk{padding:5mm;overflow:hidden}.rc.bk-top{padding-top:11mm}.rc.bk-left{padding-left:11mm}.rc.bk .rin{padding:0}
+.bkv{position:absolute;left:105mm;top:0;bottom:0;border-left:.2mm dashed #999;z-index:2}
+.bkh{position:absolute;top:148.25mm;left:0;right:0;border-top:.2mm dashed #999;z-index:2}
+.bkv svg,.bkh svg{position:absolute;width:3.6mm;height:3.6mm;background:#fff}
+.bkv svg{left:-1.8mm;top:2mm;transform:rotate(90deg)}.bkh svg{top:-1.8mm;left:2mm}
+.rc.bk .cpb{display:inline-block;background:var(--tn);border:.3mm solid var(--ac);color:#000;padding:.2mm 1.4mm;font-size:6.6pt;font-weight:800;white-space:nowrap}
+.rc.bk .rb>div.rf{background:var(--tn)}.rc.bk .hd{border-bottom-color:var(--ac)}`;
+function bkPlan(){
+  const b=bk(),C=Math.max(2,Math.min(4,+b.copies||4)),Q=Math.max(1,Math.round((+b.sheets||100)/C)),T=Q*C,S=Q*4;
+  const colors=[0,1,2,3].slice(0,C).map(i=>BKC[(b.colors||[])[i]]||BKC.white),pages=[];
+  if(b.order==='bycolor'){for(let c=0;c<C;c++)for(let g=0;g<Q;g++)pages.push({g,c})}
+  else{for(let g=0;g<Q;g++)for(let c=0;c<C;c++)pages.push({g,c})}
+  return {b,C,Q,T,S,colors,pages};
+}
+const bkRefs=S=>Array.from({length:S},(_,i)=>nextRef(false,i));
+function bkRc(f,ref,n,tot,issued,by,col,bind){
+  return receiptHtml(f,ref,n,tot,'a4',4,issued,by)
+   .replace('<div class="rc L4"','<div class="rc L4 bk bk-'+bind+'" style="--ac:'+col.ac+';--tn:'+col.tn+'"')
+   .replace('<span>'+escHtml(copyLabel(n,tot))+'</span>','<span class="cpb">'+n+' · '+ORD[n-1]+' · '+col.n+'</span>')
+   .replace(/Write in CAPITAL LETTERS[^<]*/,'PRESS FIRMLY — writing transfers to all '+tot+' copies. CAPITAL LETTERS, one per box. * = required.');
+}
+function bkSheet(P,pi,refs,f,issued,by){
+  const {g,c}=P.pages[pi];let cells='';
+  for(let i=0;i<4;i++)cells+=bkRc(f,refs[i*P.Q+g],c+1,P.C,issued,by,P.colors[c],P.b.bind);   /* TL,TR,BL,BR = g, Q+g, 2Q+g, 3Q+g */
+  return '<div class="bkpg"><div class="bkgrid">'+cells+'</div>'+(cfg.cut!==false?'<div class="bkv">'+SC+'</div><div class="bkh">'+SC+'</div>':'')+'</div>';
+}
+function bkPlanHtml(P,refs,worst){
+  const {b,C,Q,T,S,colors:col}=P,m=[1,2,4].includes(+b.size)?+b.size:1,sn=r=>r.split('-').pop();
+  const QN=['TOP-LEFT','TOP-RIGHT','BOTTOM-LEFT','BOTTOM-RIGHT'],seq=col.map(c=>c.n).join(' → ');
+  const edge={top:'TOP (short) edge',left:'LEFT (long) edge',none:'chosen edge'}[b.bind]||'TOP edge';
+  let books='';for(let k=0;k<4/m;k++){const a=k*m*Q,z=(k+m)*Q-1,n=z-a+1;books+='<tr><td><b>Booklet '+(k+1)+'</b></td><td>'+QN.slice(k*m,k*m+m).join(' + ')+'</td><td>'+n+' sets × '+C+' = '+n*C+' leaves</td><td>'+refs[a]+' → '+refs[z]+'</td></tr>'}
+  const sel=b.order==='bycolor'?[0,1,Q,Q+1,2*Q,2*Q+1].filter(i=>i<T):P.pages.map((_,i)=>i).slice(0,Math.min(T,2*C));
+  const rows=sel.map(i=>{const {g,c}=P.pages[i];return '<tr><td>'+(i+1)+'</td><td style="background:'+col[c].tn+'"><b>'+col[c].n+'</b></td>'+[0,1,2,3].map(j=>'<td>'+sn(refs[j*Q+g])+'</td>').join('')+'</tr>'}).join('');
+  const s1=b.order==='bycolor'
+   ?'<b>Print one colour at a time:</b> '+col.map((c,i)=>'pages '+(i*Q+1)+'–'+(i+1)*Q+' on <b>'+c.n+'</b>').join('; ')+'. One-sided, A4, 100 % scale, no margins. Then <b>collate the sheets</b>: sheet 1 of each colour ('+seq+'), then sheet 2 of each colour … until one stack of '+T+' sheets.'
+   :'<b>Load the tray</b> with paper in this repeating order, top sheet first: <b>'+seq+'</b> (×'+Q+' = '+T+' sheets). Print pages 1–'+T+' in order, one-sided, A4, 100 % scale, no margins. Keep the output in page order (sheet 1 on top).';
+  return '<style>.bkp table{border-collapse:collapse;width:100%;margin:4px 0 10px}.bkp td,.bkp th{border:1px solid #999;padding:2px 6px;text-align:left}.bkp th{background:#e5e7eb}.bkp ol{margin:4px 0 8px 18px;list-style:decimal}.bkp li{margin-bottom:4px}</style><div class="bkp">'
+   +'<div style="font-size:14px;font-weight:800">Booklet production plan — '+escHtml(curForm()?curForm().name:'')+'</div>'
+   +'<p style="margin:4px 0 8px"><b>'+S+' receipt numbers × '+C+' copies = '+S*C+' leaves</b> → <b>'+T+' A4 sheets</b>, 4 per sheet (2×2). Numbers '+refs[0]+' → '+refs[S-1]+'. Copy colours: '+seq+'.'+(worst<0.62?' <b style="color:#b91c1c">⚠ Text scaled to '+Math.round(worst*100)+'% — this form has many fields for A6.</b>':'')+'</p>'
+   +'<ol><li>'+s1+'</li><li><b>Cross cut</b> the squared stack of '+T+' sheets: first along the vertical dashed centre line (✂), then each half along the horizontal dashed line. Result: <b>4 stacks</b> of '+T+' leaves, each A6.</li>'
+   +'<li><b>Nothing to re-sort:</b> each stack is already in sets ('+seq+') and in number order. Do not shuffle. The top leaf of every stack is the '+col[0].n+' original with the lowest number in that stack.</li>'
+   +'<li>Square each stack, clamp it, and glue the <b>'+edge+'</b> (padding glue, 2 coats, dry), add a cardboard back. The glue strip is left blank on every receipt.</li></ol>'
+   +'<table><tr><th>Booklet</th><th>Cut stack(s)</th><th>Contents</th><th>Numbers</th></tr>'+books+'</table>'
+   +'<div style="font-weight:700">Sheet map (first sheets) — last 4 digits of each number</div><table><tr><th>Print page</th><th>Paper</th><th>Top-left</th><th>Top-right</th><th>Bottom-left</th><th>Bottom-right</th></tr>'+rows+'</table></div>';
+}
+function bkPreview(){
+  const f=curForm(),pv=$('rc-preview');if(!f){pv.innerHTML='<div class="p-6 text-slate-500 text-sm">No form available.</div>';return}
+  pv.style.setProperty('--rc-zoom','1');
+  const P=bkPlan(),refs=bkRefs(P.S),by=(typeof activeUser!=='undefined'&&activeUser)||'admin',n=Math.max(1,Math.min(P.T,+P.b.pv||1));
+  pv.innerHTML='<style>'+CSS+BKCSS+'</style>'+bkSheet(P,n-1,refs,f,new Date().toLocaleDateString(),by);
+  const worst=fitAll(pv),pg=P.pages[n-1];
+  $('rc-summary').innerText='BOOKLET: '+P.S+' numbers × '+P.C+' copies → '+P.T+' sheets. Previewing sheet '+n+'/'+P.T+' ('+P.colors[pg.c].n+' copy)';
+  $('rc-bk-plan').innerHTML=bkPlanHtml(P,refs,worst);
+  if(window.rcFitPreview)setTimeout(window.rcFitPreview,30);
+}
+function bkUi(){
+  const a4=cfg.paper==='a4',on=a4&&bk().on,s=(id,v)=>{const e=$(id);if(e)e.style.display=v?'':'none'};
+  s('rc-bk-wrap',a4);s('rc-pp-wrap',a4&&!on);s('rc-bk-opts',on);
+  const pl=$('rc-bk-plan');if(pl)pl.classList.toggle('hidden',!on);
+  document.querySelectorAll('button[onclick^="rcIssue"]').forEach(b=>b.style.display=on?'none':'');
+}
+function bkInit(){
+  const b=bk(),opt=Object.keys(BKC).map(k=>'<option value="'+k+'">'+BKC[k].n+'</option>').join('');
+  [1,2,3,4].forEach(i=>{$('rc-bk-c'+i).innerHTML=opt;$('rc-bk-c'+i).value=b.colors[i-1]||'white'});
+  $('rc-bk-on').checked=!!b.on;$('rc-bk-sheets').value=b.sheets;$('rc-bk-copies').value=b.copies;$('rc-bk-pv').value=b.pv;
+  $('rc-bk-order').value=b.order;$('rc-bk-bind').value=b.bind;$('rc-bk-size').value=b.size;bkUi();
+}
+window.rcBkSave=()=>{
+  const v=id=>$(id).value;
+  cfg.bk={on:$('rc-bk-on').checked,sheets:Math.max(4,Math.min(400,+v('rc-bk-sheets')||100)),copies:+v('rc-bk-copies')||4,order:v('rc-bk-order'),bind:v('rc-bk-bind'),size:+v('rc-bk-size')||1,pv:Math.max(1,+v('rc-bk-pv')||1),colors:[1,2,3,4].map(i=>v('rc-bk-c'+i))};
+  persist();bkUi();preview();
+};
+function bkFrame(body,css,fit){
+  const old=document.getElementById('rc-print-frame');if(old)old.remove();
+  const fr=document.createElement('iframe');fr.id='rc-print-frame';fr.style.cssText='position:fixed;right:0;bottom:0;width:210mm;height:297mm;border:0;opacity:0;pointer-events:none';document.body.appendChild(fr);
+  fr.contentDocument.open();fr.contentDocument.write('<!doctype html><html><head><meta charset="utf-8"><title>Receipt Booklet</title><style>@page{size:A4;margin:0}html,body{margin:0;background:#fff}'+css+'</style></head><body>'+body+'</body></html>');fr.contentDocument.close();
+  let w=1;if(fit){const d=fr.contentDocument;w=fitAll(d.querySelector('.bkpg'));   /* all receipts share one layout: fit once, apply to all */
+    const r0=d.querySelector('.rc'),fg=r0.querySelector('.fg'),rin=r0.querySelector('.rin'),c0=fg.style.getPropertyValue('--cols'),w0=rin.style.width,t0=rin.style.transform;
+    d.querySelectorAll('.rc').forEach(r=>{r.querySelector('.fg').style.setProperty('--cols',c0);const n=r.querySelector('.rin');n.style.width=w0;n.style.transform=t0})}
+  setTimeout(()=>{fr.contentWindow.focus();fr.contentWindow.print()},800);setTimeout(()=>fr.remove(),300000);return w;
+}
+window.rcBkIssue=async go=>{
+  if(!(await libsReady())){showToast('QR library could not load — check your internet connection','error');return}
+  rcBkSave();const f=curForm();if(!f){showToast('Create a form first','error');return}
+  const P=bkPlan(),refs=bkRefs(P.S),by=(typeof activeUser!=='undefined'&&activeUser)||'admin';
+  if(!confirm('Assign '+P.S+' receipt numbers ('+refs[0]+' → '+refs[P.S-1]+') and '+(go?'print ':'reserve ')+P.T+' sheets?'))return;
+  localStorage.setItem(RS,String((parseInt(localStorage.getItem(RS)||'0',10)||0)+P.S));
+  const t=new Date().toLocaleString();
+  list=refs.map(r=>({ref:r,formId:f.id,copies:P.C,issued:t,by})).reverse().concat(list);persist();render();
+  showToast(P.S+' booklet numbers assigned','success');
+  if(go){const pages=P.pages.map((_,i)=>bkSheet(P,i,refs,f,new Date().toLocaleDateString(),by)).join('');const w=bkFrame(pages,CSS+BKCSS,true);if(w<0.55)showToast('Text is very small for A6 — use fewer fields','error')}
+  preview();
+};
+window.rcBkGuide=async()=>{
+  await libsReady();const P=bkPlan(),refs=bkRefs(P.S);
+  bkFrame('<div style="padding:14mm;font:11pt Arial,sans-serif;color:#000">'+bkPlanHtml(P,refs,1)+'</div>','',false);
+};
+
+/* ===== LETTERHEAD DESIGNER ===== */
+const LHD={logo:'',pos:'left',h:12,tag:'',addr:'',title:'Receipt Form',showForm:true,align:'left',extra:'',foot:'',ac:'#14305a'};
+const lh=()=>Object.assign({},LHD,cfg.lh||{});
+function lhHeader(form,qr){
+  const L=lh(),h=escHtml,logo=L.logo&&L.pos!=='none'?'<img class="lhlogo" src="'+L.logo+'" style="height:'+L.h+'mm">':'';
+  const txt='<div class="hdt" style="text-align:'+L.align+'"><div class="org" style="color:'+L.ac+'">'+h(cfg.org)+'</div>'+(L.tag?'<div class="lhtag">'+h(L.tag)+'</div>':'')+(L.addr?'<div class="lhad">'+h(L.addr).replace(/\n/g,'<br>')+'</div>':'')+(L.title?'<div class="ttl">'+h(L.title)+'</div>':'')+(L.showForm?'<div class="frm">'+h(form.name)+'</div>':'')+'</div>';
+  const q=qr?'<img class="qr" src="'+qr+'">':'<div class="qr nq">QR unavailable — check internet &amp; reprint</div>';
+  const ex=(L.extra||'').split('\n').filter(s=>s.trim()).map(s=>/^##\s/.test(s)?'<div class="lhx2">'+h(s.replace(/^##\s*/,''))+'</div>':/^#\s/.test(s)?'<div class="lhx1">'+h(s.replace(/^#\s*/,''))+'</div>':'<div class="lhx3">'+h(s)+'</div>').join('');
+  return '<div class="hd">'+(L.pos==='left'?logo:'')+txt+(L.pos==='right'?logo:'')+q+'</div>'+(ex?'<div class="lhx">'+ex+'</div>':'');
+}
+const lhFoot=()=>{const f=lh().foot;return f?escHtml(f).replace(/\n/g,'<br>'):''};
+function lhInit(){const L=lh(),s=(i,v)=>{const e=$(i);if(e)e[typeof v==='boolean'?'checked':'value']=v};
+  s('lh-pos',L.pos);s('lh-h',L.h);s('lh-align',L.align);s('lh-org',cfg.org);s('lh-tag',L.tag);s('lh-addr',L.addr);s('lh-title',L.title);s('lh-ac',L.ac);s('lh-showform',L.showForm);s('lh-extra',L.extra);s('lh-foot',L.foot)}
+window.lhSave=()=>{const v=i=>$(i).value;cfg.org=v('lh-org')||'ULLSWATER CORPORATION';$('rc-org').value=cfg.org;
+  cfg.lh=Object.assign({},lh(),{pos:v('lh-pos'),h:Math.max(5,Math.min(30,+v('lh-h')||12)),align:v('lh-align'),tag:v('lh-tag'),addr:v('lh-addr'),title:v('lh-title'),ac:v('lh-ac'),showForm:$('lh-showform').checked,extra:v('lh-extra'),foot:v('lh-foot')});persist();preview()};
+window.rcLhLogo=ev=>{const f=ev.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const s=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    cfg.lh=Object.assign({},lh(),{logo:c.toDataURL('image/png')});URL.revokeObjectURL(u);persist();preview();showToast('Logo attached','success')};
+  im.onerror=()=>showToast('Could not read that image','error');im.src=u;ev.target.value=''};
+window.rcLhClearLogo=()=>{cfg.lh=Object.assign({},lh(),{logo:''});persist();preview()};
+window.rcLhReset=()=>{if(confirm('Reset the letterhead to defaults?')){cfg.lh=Object.assign({},LHD);persist();lhInit();preview()}};
+
+/* ===== ULTIMATE SCANNER: AI vision reader -> review -> Data Entry ===== */
+const SCK='ullswater_scan_cfg';
+const scCfg=()=>Object.assign({engine:'ai',key:'',model:'claude-sonnet-5-5'},jget(SCK,{}));
+function scInit(){const c=scCfg();$('sc-engine').value=c.engine;$('sc-key').value=c.key;$('sc-model').value=c.model}
+window.scSave=()=>{try{localStorage.setItem(SCK,JSON.stringify({engine:$('sc-engine').value,key:$('sc-key').value.trim(),model:$('sc-model').value.trim()||'claude-sonnet-5-5'}))}catch(e){}};
+const prepImg=file=>new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.92))};im.onerror=()=>rej(new Error('Cannot open this image type'));im.src=u});
+const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
+function snap(v,opts){const s=String(v||'').trim().toLowerCase();if(!s)return '';let best='',bd=9e9;opts.forEach(o=>{const t=String(o).toLowerCase(),d=t===s?0:lev(s,t)/Math.max(s.length,t.length);if(d<bd){bd=d;best=o}});return bd<=0.4?best:''}
+const scanFields=form=>form.fields.filter(f=>!skip(f)&&f.type!=='computation'&&f.type!=='static');
+const SYS='You are an expert reader of handwritten paper forms and receipts. The photo may be skewed, rotated, shadowed, a faint carbon copy, or written in hurried block capitals inside comb boxes (one character per box). Read EVERY field carefully, character by character, using context (a field named Plate No. holds a plate number; amounts are numeric; names are words). Printed text is the form template; only extract what a person wrote or ticked. For tick-box options, a mark, cross, tick or fill means selected. Never invent data: if a field is blank or illegible return an empty value with low confidence. Reply with ONLY one JSON object, no commentary.';
+async function aiCall(url,form,ref){
+  const k=scCfg(),fs=scanFields(form).map(f=>({id:f.id,label:f.label,type:f.type||'text',options:(f.options&&f.options.length)?f.options:undefined}));
+  const prompt='Form: "'+form.name+'"'+(ref?' (reference '+ref+')':'')+'\nFields to extract:\n'+JSON.stringify(fs)+'\n\nRules: dropdown -> exactly one of its options; list -> array of selected options; checkbox -> true/false; numbers -> digits only with optional decimal point; date -> YYYY-MM-DD; time -> HH:MM; datetime -> YYYY-MM-DDTHH:MM; everything else -> text exactly as written (keep capitals).\nAlso read the printed "Reference No." if visible and the printed form name.\nReturn JSON: {"reference":"","form_name_seen":"","fields":{"<field id>":{"value":"","confidence":0.0,"note":"short reason if unsure"}}} where confidence is 0 to 1.';
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:k.model,max_tokens:4000,system:SYS,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:url.split(',')[1]}},{type:'text',text:prompt}]}]})});
+  if(!r.ok){let m='';try{m=(await r.json()).error.message}catch(e){}throw new Error('AI service '+r.status+(m?': '+m:''))}
+  const t=(await r.json()).content.map(c=>c.text||'').join(''),a=t.indexOf('{'),z=t.lastIndexOf('}');if(a<0)throw new Error('AI returned no data');
+  return JSON.parse(t.slice(a,z+1));
+}
+function norm(f,o){
+  o=o||{};let v=o.value,c=Math.max(0,Math.min(1,+o.confidence||0)),n=o.note||'';const t=f.type||'text',opts=(f.options||[]).map(String);
+  if(t==='dropdown'){const s=snap(v,opts);if(v&&!s){c=Math.min(c,.3);n=(n?n+'; ':'')+'"'+v+'" is not one of the options'}else if(s&&s!==v)c=Math.min(c,.8);v=s}
+  else if(t==='list'){const arr=(Array.isArray(v)?v:String(v||'').split(/[;,]/)).map(x=>snap(x,opts)).filter(Boolean);v=arr.join('; ')}
+  else if(t==='checkbox')v=(v===true||/^(true|yes|1|x)$/i.test(String(v)))?'true':'false';
+  else if(t==='numbers'||/num/i.test(t)){v=String(v==null?'':v).replace(/[^0-9.\-]/g,'')}
+  else if(t==='date'){const s=String(v||''),m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);v=m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):s}
+  else v=v==null?'':String(v);
+  return {v,c,n};
+}
+function scanReview(ref,form,j,url){
+  const known=!!list.find(r=>r.ref===ref),rows=scanFields(form).map(f=>{
+    const x=norm(f,(j.fields||{})[f.id]),col=x.c>=.85?'#10b981':x.c>=.6?'#f59e0b':'#ef4444',t=f.type||'text',bad=x.c<.85&&(x.v!==''||f.required);let inp;
+    const cls='bg-slate-950 border text-white text-xs rounded px-2 py-1.5 w-full';
+    if(t==='dropdown')inp='<select id="rcv_'+f.id+'" class="'+cls+'" style="border-color:'+col+'"><option value="">—</option>'+(f.options||[]).map(o=>'<option'+(o===x.v?' selected':'')+'>'+escHtml(o)+'</option>').join('')+'</select>';
+    else if(t==='checkbox')inp='<select id="rcv_'+f.id+'" class="'+cls+'" style="border-color:'+col+'"><option value="true"'+(x.v==='true'?' selected':'')+'>Yes</option><option value="false"'+(x.v!=='true'?' selected':'')+'>No</option></select>';
+    else inp='<input id="rcv_'+f.id+'" type="'+(t==='date'?'date':t==='time'?'time':t==='datetime'?'datetime-local':'text')+'" value="'+escHtml(x.v)+'" class="'+cls+'" style="border-color:'+col+'">';
+    return '<div class="grid grid-cols-3 gap-2 items-start"><label class="text-[11px] text-slate-300 font-semibold">'+escHtml(f.label)+(f.required?' <i class="text-red-400">*</i>':'')+'<div class="text-[9px] font-normal" style="color:'+col+'">'+Math.round(x.c*100)+'%'+(bad?' · CHECK':'')+'</div></label><div class="col-span-2">'+inp+(x.n?'<div class="text-[10px] text-amber-300 mt-0.5">'+escHtml(x.n)+'</div>':'')+'</div></div>';
+  }).join('');
+  const seen=j.form_name_seen&&j.form_name_seen.toLowerCase().trim()!==form.name.toLowerCase().trim();
+  $('rc-ocr-out').innerHTML='<div class="grid lg:grid-cols-2 gap-4"><div><img src="'+url+'" class="w-full rounded-lg border border-slate-700 bg-white cursor-zoom-in" onclick="this.classList.toggle(\'max-h-96\');this.classList.toggle(\'object-cover\')"><div class="text-[10px] text-slate-500 mt-1">Click the photo to zoom. Compare it with the values on the right.</div></div>'
+   +'<div class="space-y-2"><div class="text-[11px] font-mono text-amber-300">Reference: '+(escHtml(ref)||'— none read —')+(ref&&!known?' (not in issued list)':'')+' · Form: '+escHtml(form.name)+'</div>'
+   +(seen?'<div class="text-[11px] text-red-300">⚠ The photo looks like “'+escHtml(j.form_name_seen)+'”, not “'+escHtml(form.name)+'”. Pick the right form in the left panel and scan again.</div>':'')
+   +rows+'<button onclick="rcSend(\''+escHtml(ref)+'\',\''+form.id+'\')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl"><i class="fa-solid fa-arrow-right mr-1"></i>Send to Data Entry</button></div></div>';
+}
+window.rcRead=async ev=>{
+  const file=ev.target.files[0];if(!file)return;const c=scCfg();
+  if(c.engine!=='ai'){return window.rcReadBasic(ev)}
+  if(!c.key){st('Paste your Anthropic API key above, or switch to Basic OCR.');showToast('API key needed for AI reading','error');return}
+  try{
+    st('Preparing image…');const url=await prepImg(file);let ref='';
+    await loadLib(()=>typeof ZXing!=='undefined',['https://unpkg.com/@zxing/library@latest']);
+    try{const res=await new ZXing.BrowserMultiFormatReader(makeQrHints()).decodeFromImageUrl(url);const t=res.getText().replace(/\r/g,'').split('\n'),h=parseCsvRow(t[0]),v=parseCsvRow(t[1]||'');ref=v[h.indexOf('Ticket_ID')]||''}catch(e){}
+    let rec=list.find(r=>r.ref===ref),form=(rec&&forms.find(f=>f.id===rec.formId))||curForm();
+    if(!form){showToast('Create a form first','error');return}
+    st((ref?'QR found: '+ref+'. ':'No QR found. ')+'AI is reading the handwriting…');
+    const j=await aiCall(url,form,ref);
+    if(!ref&&j.reference){const r2=String(j.reference).trim().toUpperCase();rec=list.find(r=>r.ref.toUpperCase()===r2);ref=rec?rec.ref:r2;if(rec){const f2=forms.find(f=>f.id===rec.formId);if(f2&&f2.id!==form.id){form=f2;st('Reference matched another form — re-reading…');Object.assign(j,await aiCall(url,form,ref))}}}
+    scanReview(ref,form,j,url);st('Done. Green = confident, amber/red = please verify against the photo before sending.');
+  }catch(e){console.error(e);st('Scan failed: '+e.message+(/401|403/.test(e.message)?' (check the API key)':'')+'. You can switch to Basic OCR.');showToast('Scan failed','error')}
+};
+function rcFill(form,vals){form.fields.forEach(f=>{const v=vals[f.id];if(v===undefined||v==='')return;
+  if(f.type==='checkbox'){const c=$('chk_'+f.id);if(c){c.checked=/^(true|yes|1)$/i.test(v);if(window.syncCheckField)syncCheckField(f.id)}return}
+  if(f.type==='list'){const set=v.split(/\s*;\s*/).map(s=>s.toLowerCase());document.querySelectorAll('#list_'+f.id+' input[type=checkbox]').forEach(c=>c.checked=set.includes(c.value.toLowerCase()));if(window.syncListField)syncListField(f.id);return}
+  const e=$('field_'+f.id);if(e)e.value=v})}
 window.rcInit=()=>{rcInit0();libsReady().then(ok=>{if(ok)preview()})};
 function rcInit0(){
   const fs=rcForms();if(!fs.find(f=>f.id===cfg.formId))cfg.formId=(fs.find(f=>f.id===activeFormId)||fs[0]||{}).id||'';
   $('rc-form').innerHTML=fs.map(f=>'<option value="'+escHtml(f.id)+'"'+(f.id===cfg.formId?' selected':'')+'>'+escHtml(f.name)+'</option>').join('');
-  $('rc-qty').value=cfg.qty;$('rc-copies').value=cfg.copies;$('rc-prefix').value=cfg.prefix;$('rc-pp').value=String(cfg.perPage);$('rc-org').value=cfg.org;
-  paperBtns();preview();render();
+  $('rc-qty').value=cfg.qty;$('rc-copies').value=cfg.copies;$('rc-prefix').value=cfg.prefix;$('rc-pp').value=String([1,2,3,4,8].includes(+cfg.perPage)?cfg.perPage:1);$('rc-cut').checked=cfg.cut!==false;$('rc-org').value=cfg.org;
+  bkInit();lhInit();scInit();paperBtns();preview();render();
 }
 /* ---- Read a filled-in receipt: QR for reference + OCR for handwriting ---- */
 const st=t=>{$('rc-ocr-status').innerText=t};
-window.rcRead=async ev=>{await Promise.all([loadLib(()=>typeof ZXing!=='undefined',['https://unpkg.com/@zxing/library@latest']),loadLib(()=>typeof Tesseract!=='undefined',['https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'])]);
+window.rcReadBasic=async ev=>{await Promise.all([loadLib(()=>typeof ZXing!=='undefined',['https://unpkg.com/@zxing/library@latest']),loadLib(()=>typeof Tesseract!=='undefined',['https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'])]);
   const file=ev.target.files[0];if(!file)return;
   const url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file)});
   let ref='';st('Reading QR code…');
@@ -7389,7 +7749,7 @@ window.rcSend=(ref,formId)=>{
   if(ref){const d=logs.filter(l=>l.sourceTicket===ref).length;if(d&&!confirm('Reference '+ref+' was already entered '+d+' time(s). Continue?'))return}
   const vals={};form.fields.forEach(f=>{const e=$('rcv_'+f.id);if(e)vals[f.id]=e.value});
   switchTab('entry');activeFormId=form.id;renderFormSelector();renderActiveFormFields();
-  form.fields.forEach(f=>{const e=$('field_'+f.id);if(e&&vals[f.id]!==undefined&&vals[f.id]!=='')e.value=vals[f.id]});
+  rcFill(form,vals);
   if(ref){pendingScanRef=ref;setScannedRefField(ref,'')}
   triggerFieldCalculations();showToast('Values loaded — review and save the entry','success');
 };
